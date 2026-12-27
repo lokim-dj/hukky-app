@@ -1,319 +1,172 @@
-:root {
-  --direction: #767676;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --direction: #a8a8a8;
-  }
-}
-
-.intro {
+body {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  min-height: calc(100vh - var(--header-height));
-  min-height: calc(100svh - var(--header-height));
-  padding-top: clamp(32px, 7.1svh, 60px);
-  padding-bottom: 16px;
-  text-align: center;
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
-.intro h1 {
-  position: relative;
-  z-index: 1;
-  max-width: 100%;
-  padding-inline: 16px;
-  font-size: 2.25rem;
-  font-weight: 700;
-  line-height: 2.875rem;
-  letter-spacing: -.1rem;
-  text-wrap: balance;
-}
-
-.film {
-  position: relative;
-  isolation: isolate;
+.site-header {
   flex: none;
 }
 
-.film picture,
-.capture {
-  display: block;
-}
+.home {
+  --scene-min: 300px;
+  --action-gap: 24px;
+  --bottom-space: 48px;
 
-.film picture,
-.film img,
-.film video {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.film video {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.film.playing video {
-  opacity: 1;
-}
-
-.play {
-  width: min(100%, 520px);
-  aspect-ratio: 390 / 480;
-  margin-top: 20px;
-}
-
-.continue {
+  flex: 1 0 auto;
   display: grid;
-  place-items: center;
-  flex: none;
-  width: 48px;
-  height: 48px;
-  margin-top: auto;
-  color: var(--direction);
-  border-radius: 50%;
-}
-
-.continue svg {
-  width: 20px;
-  height: 12px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .continue:hover {
-    color: var(--text);
-  }
-}
-
-.story {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  align-items: center;
-  width: 100%;
-  max-width: 1128px;
-  margin-inline: auto;
-  padding: 88px 24px;
-  text-align: center;
-}
-
-.story h2 {
-  max-width: 100%;
-  font-size: 1.625rem;
-  line-height: 2.25rem;
-  font-weight: 700;
-  letter-spacing: -.065rem;
-  text-wrap: balance;
-}
-
-.story .capture {
-  width: 100%;
+  grid-template-rows:
+    minmax(var(--scene-min), 1fr)
+    auto
+    auto;
   min-width: 0;
-  max-width: 342px;
-  margin-top: 36px;
 }
 
-.capture img {
-  width: 100%;
-  height: auto;
+.playground {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  overflow: clip;
+  container-type: size;
 }
 
-.split .capture {
-  max-width: 326px;
-  margin-top: 32px;
+.home h1 {
+  min-width: 0;
+  padding-inline: 20px;
+  color: var(--text);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 2.125rem;
+  letter-spacing: -.04em;
+  text-align: center;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
-.invite .capture {
-  aspect-ratio: 896 / 852;
-}
-
-.chat .capture {
-  aspect-ratio: 1040 / 1168;
-}
-
-.private .capture {
-  aspect-ratio: 1;
-}
-
-.rest .capture {
-  aspect-ratio: 1040 / 1252;
-}
-
-.actors {
-  width: min(100%, 252px);
-  aspect-ratio: 16 / 9;
-  margin-top: 16px;
-}
-
-.chat .actors {
-  width: min(100%, 248px);
-  margin-top: 8px;
-}
-
-.rest {
-  padding-bottom: 24px;
+.home .download-end {
+  padding:
+    var(--action-gap)
+    24px
+    max(
+      var(--bottom-space),
+      calc(env(safe-area-inset-bottom, 0px) + 16px)
+    );
 }
 
 @media (min-width: 22.5em) {
-  .intro h1 {
-    font-size: 2.4375rem;
-    line-height: 3.125rem;
-    letter-spacing: -.1125rem;
-  }
-
-  .story h2 {
-    font-size: 1.75rem;
-    line-height: 2.375rem;
-    letter-spacing: -.075rem;
+  .home h1 {
+    font-size: 1.625rem;
+    line-height: 2.25rem;
   }
 }
 
 @media (min-width: 24.375em) {
-  .intro h1 {
-    font-size: 2.625rem;
-    line-height: 3.375rem;
-    letter-spacing: -.125rem;
-  }
-
-  .story h2 {
-    font-size: 1.875rem;
+  .home h1 {
+    font-size: 1.75rem;
     line-height: 2.5rem;
   }
 }
 
-@media (min-width: 768px) {
-  .play {
-    width: min(100%, 1440px);
-    aspect-ratio: 1440 / 544;
-    margin-top: 12px;
+@media (max-height: 700px) {
+  .home {
+    --action-gap: 20px;
+    --bottom-space: 32px;
   }
 }
 
 @media (min-width: 48em) {
-  .intro {
-    padding-top: clamp(36px, 5.34svh, 48px);
-    padding-bottom: 24px;
+  .home {
+    --action-gap: 28px;
+    --bottom-space: 44px;
   }
 
-  .intro h1 {
-    font-size: 3.5rem;
-    line-height: 4.5rem;
-    letter-spacing: -.15625rem;
+  .home h1 {
+    padding-inline: 32px;
+    font-size: 2.25rem;
+    line-height: 3rem;
+  }
+}
+
+@media (min-width: 75em) {
+  .home h1 {
+    font-size: 2.75rem;
+    line-height: 3.5rem;
+  }
+}
+
+@media (min-width: 48em) and (max-height: 760px) {
+  .home {
+    --bottom-space: 32px;
+  }
+}
+
+.play-film {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100%, 81.25cqh, 520px);
+  aspect-ratio: 390 / 480;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.play-film picture,
+.play-film img,
+.play-film video {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.play-film img,
+.play-film video {
+  object-fit: contain;
+  object-position: center;
+}
+
+.play-film video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.play-film.playing video {
+  opacity: 1;
+}
+
+.play-film.playing picture {
+  visibility: hidden;
+}
+
+@media (min-width: 768px) {
+  .play-film {
+    width: min(100%, 264.705882cqh, 1920px);
+    aspect-ratio: 1440 / 544;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .play-film video {
+    display: none;
   }
 
-  .continue svg {
-    width: 22px;
-    height: 13px;
+  .play-film.playing picture {
+    visibility: visible;
   }
+}
 
-  .story {
-    padding-block: 112px;
-  }
-
-  .story h2 {
-    font-size: 2.5rem;
-    line-height: 3.25rem;
-    letter-spacing: -.1rem;
-  }
-
-  .story .capture {
+@supports not (width: 1cqh) {
+  .play-film {
+    width: 100%;
+    height: 100%;
     max-width: 520px;
-    margin-top: 48px;
   }
 
-  .split .capture {
-    max-width: 448px;
-  }
-
-  .actors {
-    width: min(100%, 336px);
-    margin-top: 24px;
-  }
-
-  .chat .actors {
-    width: min(100%, 320px);
-    margin-top: 12px;
-  }
-
-  .rest {
-    padding-bottom: 32px;
-  }
-}
-
-@media (min-width: 64em) {
-  .intro h1 {
-    font-size: 4rem;
-    line-height: 5rem;
-    letter-spacing: -.1875rem;
-  }
-
-  .story {
-    padding-block: 132px;
-  }
-
-  .story h2 {
-    font-size: 3rem;
-    line-height: 3.875rem;
-    letter-spacing: -.125rem;
-  }
-
-  .split {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 1fr 1fr;
-    column-gap: 80px;
-    row-gap: 24px;
-    text-align: left;
-  }
-
-  .split h2 {
-    grid-column: 1;
-    grid-row: 1;
-    align-self: end;
-    justify-self: center;
-  }
-
-  .split .capture {
-    grid-column: 2;
-    grid-row: 1 / 3;
-    align-self: center;
-    margin-top: 0;
-  }
-
-  .split .actors {
-    grid-column: 1;
-    grid-row: 2;
-    align-self: start;
-    margin-top: 0;
-  }
-
-  .private h2,
-  .private .actors {
-    grid-column: 2;
-  }
-
-  .private .capture {
-    grid-column: 1;
-  }
-
-  .rest {
-    padding-bottom: 32px;
-  }
-}
-
-@media (min-width: 80em) {
-  .intro h1 {
-    font-size: 4.75rem;
-    line-height: 5.75rem;
-    letter-spacing: -.25rem;
-  }
-}
-
-@media (forced-colors: active) {
-  .continue {
-    color: LinkText;
+  @media (min-width: 768px) {
+    .play-film {
+      max-width: 1920px;
+    }
   }
 }
