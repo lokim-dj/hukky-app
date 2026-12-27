@@ -24,12 +24,9 @@
     type="font/woff2"
     crossorigin>
 
-  <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="common.css">
   <link rel="stylesheet" href="home.css">
-  <link rel="stylesheet" href="interim.css">
 
-  <script src="script.js" defer></script>
   <script src="home.js" defer></script>
 </head>
 
@@ -80,15 +77,24 @@
     </div>
 
     <div class="playground" aria-hidden="true">
-      <div class="scene">
-        <div class="husky lemon"><i></i></div>
-        <div class="husky cream"><i></i></div>
-        <div class="husky coral"><i></i></div>
-        <div class="husky cocoa"><i></i></div>
-        <div class="husky ink"><i></i></div>
-        <div class="husky lilac"><i></i></div>
-        <div class="husky peach"><i></i></div>
-        <div class="husky mint"><i></i></div>
+      <div class="play-film" data-film="play">
+        <picture>
+          <source
+            media="(min-width: 768px) and (prefers-color-scheme: dark)"
+            srcset="assets/story/play-wide-dark.webp">
+          <source
+            media="(min-width: 768px)"
+            srcset="assets/story/play-wide-light.webp">
+          <source
+            media="(prefers-color-scheme: dark)"
+            srcset="assets/story/play-mobile-dark.webp">
+          <img
+            src="assets/story/play-mobile-light.webp"
+            width="390"
+            height="480"
+            alt=""
+            fetchpriority="high">
+        </picture>
       </div>
     </div>
 
