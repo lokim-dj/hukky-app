@@ -2,20 +2,31 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+
   <title>허키 Hukky — 둘이서 도란도란</title>
-  <meta name="description" content="초대한 사람과 1:1로 대화하는 메신저, 허키.">
+  <meta name="description"
+        content="초대한 사람과 1:1로 대화하는 메신저, 허키.">
+
   <link rel="icon" href="assets/icon.png">
-  <link rel="preload" href="assets/Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload"
+        href="assets/Bold.woff2"
+        as="font"
+        type="font/woff2"
+        crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="interim.css">
   <script src="script.js" defer></script>
+  <script src="home.js" defer></script>
 </head>
+
 <body>
   <header class="site-header">
     <nav class="site-nav" aria-label="주 메뉴">
@@ -64,6 +75,77 @@
       </div>
 
       <h1 id="headline">둘이서 도란도란</h1>
+    </section>
+
+    <section class="story split invite"
+             id="invite"
+             aria-labelledby="invite-title">
+
+      <h2 id="invite-title">초대한 사람하고만</h2>
+
+      <picture class="capture">
+        <source media="(prefers-color-scheme: dark)"
+                srcset="assets/story/invite-dark.webp">
+        <img src="assets/story/invite-light.webp"
+             width="896"
+             height="852"
+             loading="lazy"
+             decoding="async"
+             alt="QR이나 링크로 초대한 사람과 연결해 둘이 대화해요. 모르는 사람은 먼저 말을 걸 수 없어요.">
+      </picture>
+    </section>
+
+    <section class="story centered chat"
+             aria-labelledby="chat-title">
+
+      <h2 id="chat-title">내 허키, 내 색깔</h2>
+
+      <picture class="capture">
+        <source media="(prefers-color-scheme: dark)"
+                srcset="assets/story/chat-dark.webp">
+        <img src="assets/story/chat-light.webp"
+             width="1040"
+             height="1168"
+             loading="lazy"
+             decoding="async"
+             alt="여덟 허키 중 각자 고른 허키의 색으로 말풍선이 보여요. 큰 허키 이모티콘과 작은 얼굴도 보낼 수 있어요.">
+      </picture>
+    </section>
+
+    <section class="story split private"
+             aria-labelledby="private-title">
+
+      <h2 id="private-title">우리 둘만 읽어요</h2>
+
+      <picture class="capture">
+        <source media="(prefers-color-scheme: dark)"
+                srcset="assets/story/private-dark.webp">
+        <img src="assets/story/private-light.webp"
+             width="896"
+             height="896"
+             loading="lazy"
+             decoding="async"
+             alt="글과 사진, 파일은 종단간 암호화돼요. 상대가 받은 메시지는 서버에서 지워지고 알림에는 보낸 사람의 이름과 내용이 보이지 않아요.">
+      </picture>
+    </section>
+
+    <section class="story centered rest"
+             aria-labelledby="rest-title">
+
+      <h2 id="rest-title">오늘은 여기까지</h2>
+
+      <div class="film capture" data-film="rest">
+        <picture>
+          <source media="(prefers-color-scheme: dark)"
+                  srcset="assets/story/rest-dark.webp">
+          <img src="assets/story/rest-light.webp"
+               width="1040"
+               height="1252"
+               loading="lazy"
+               decoding="async"
+               alt="상대가 수신거부 중이면 허키가 뛰어 내려와 전송 단추를 X 팻말로 뒤집어 안고 잠들어요. 메시지는 보내지지 않아요.">
+        </picture>
+      </div>
     </section>
 
     <div class="download-end">
