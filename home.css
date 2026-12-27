@@ -10,17 +10,51 @@ body {
 }
 
 .home {
-  --scene-min: 300px;
-  --action-gap: 24px;
-  --bottom-space: 48px;
+  --copy-top: 72px;
+  --copy-gap: 8px;
+  --scene-gap: 20px;
+  --scene-min: 280px;
+  --action-gap: 16px;
+  --bottom-space: 40px;
 
   flex: 1 0 auto;
   display: grid;
   grid-template-rows:
-    minmax(var(--scene-min), 1fr)
     auto
+    minmax(var(--scene-min), 1fr)
     auto;
   min-width: 0;
+}
+
+.home-copy {
+  min-width: 0;
+  padding:
+    var(--copy-top)
+    20px
+    var(--scene-gap);
+  text-align: center;
+}
+
+.home-copy h1,
+.home-lead {
+  margin: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.home-copy h1 {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.home-lead {
+  margin-top: var(--copy-gap);
+  color: var(--quiet);
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.375rem;
+  letter-spacing: -.01875rem;
 }
 
 .playground {
@@ -29,20 +63,6 @@ body {
   overflow: hidden;
   overflow: clip;
   container-type: size;
-}
-
-.home h1 {
-  min-width: 0;
-  padding-inline: 20px;
-  color: var(--text);
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 2.125rem;
-  letter-spacing: -.04em;
-  text-align: center;
-  text-wrap: balance;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
 }
 
 .home .download-end {
@@ -56,59 +76,116 @@ body {
 }
 
 @media (min-width: 22.5em) {
-  .home h1 {
-    font-size: 1.625rem;
-    line-height: 2.25rem;
+  .home-lead {
+    font-size: .9375rem;
+    line-height: 1.4375rem;
   }
 }
 
 @media (min-width: 24.375em) {
-  .home h1 {
-    font-size: 1.75rem;
-    line-height: 2.5rem;
+  .home-lead {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+}
+
+@media (max-height: 799px) {
+  .home {
+    --copy-top: 44px;
+    --scene-gap: 16px;
+    --action-gap: 14px;
+    --bottom-space: 32px;
   }
 }
 
 @media (max-height: 700px) {
   .home {
-    --action-gap: 20px;
-    --bottom-space: 32px;
+    --copy-top: 24px;
+    --scene-gap: 12px;
+    --action-gap: 12px;
+    --bottom-space: 24px;
   }
 }
 
 @media (min-width: 48em) {
   .home {
-    --action-gap: 28px;
-    --bottom-space: 44px;
+    --copy-top: 28px;
+    --copy-gap: 14px;
+    --scene-gap: 12px;
+    --scene-min: 280px;
+    --action-gap: 14px;
+    --bottom-space: 32px;
   }
 
-  .home h1 {
+  .home-copy {
     padding-inline: 32px;
-    font-size: 2.25rem;
-    line-height: 3rem;
+  }
+
+  .home-lead {
+    font-size: 1.1875rem;
+    line-height: 1.75rem;
+    letter-spacing: -.03125rem;
   }
 }
 
-@media (min-width: 75em) {
-  .home h1 {
-    font-size: 2.75rem;
-    line-height: 3.5rem;
+@media (min-width: 64em) {
+  .home-lead {
+    font-size: 1.25rem;
+    line-height: 1.875rem;
+  }
+}
+
+@media (min-width: 80em) {
+  .home-lead {
+    font-size: 1.375rem;
+    line-height: 2rem;
   }
 }
 
 @media (min-width: 48em) and (max-height: 760px) {
   .home {
-    --bottom-space: 32px;
+    --copy-top: 12px;
+    --copy-gap: 12px;
+    --scene-gap: 10px;
+    --action-gap: 12px;
+    --bottom-space: 24px;
+  }
+}
+
+@media (min-width: 80em) and (max-height: 760px) {
+  .home-copy h1 {
+    font-size: 4rem;
+    line-height: 5rem;
+    letter-spacing: -.1875rem;
+  }
+
+  .home-lead {
+    font-size: 1.25rem;
+    line-height: 1.875rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .site-header {
+    position: static;
+  }
+
+  .home {
+    --copy-top: 16px;
+    --scene-gap: 16px;
+    --scene-min: 260px;
+    --action-gap: 16px;
+    --bottom-space: 24px;
   }
 }
 
 .play-film {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(100%, 81.25cqh, 520px);
-  aspect-ratio: 390 / 480;
-  transform: translate(-50%, -50%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 520px;
+  margin-inline: auto;
   pointer-events: none;
 }
 
@@ -123,7 +200,7 @@ body {
 .play-film img,
 .play-film video {
   object-fit: contain;
-  object-position: center;
+  object-position: 50% 50%;
 }
 
 .play-film video {
@@ -142,8 +219,7 @@ body {
 
 @media (min-width: 768px) {
   .play-film {
-    width: min(100%, 264.705882cqh, 1920px);
-    aspect-ratio: 1440 / 544;
+    max-width: 1920px;
   }
 }
 
@@ -154,19 +230,5 @@ body {
 
   .play-film.playing picture {
     visibility: visible;
-  }
-}
-
-@supports not (width: 1cqh) {
-  .play-film {
-    width: 100%;
-    height: 100%;
-    max-width: 520px;
-  }
-
-  @media (min-width: 768px) {
-    .play-film {
-      max-width: 1920px;
-    }
   }
 }
