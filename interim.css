@@ -1,0 +1,33 @@
+.hero {
+  min-height: calc(var(--h) - var(--header-height));
+  padding-top: calc(56px + var(--shift) * .65);
+  padding-bottom: calc(470 * var(--v));
+}
+
+.hero h1 {
+  text-wrap: balance;
+}
+
+.hero .scene {
+  height: calc((var(--base) - 380) * var(--v));
+}
+
+.download-end {
+  padding-top: 48px;
+}
+
+@media (min-width: 48em) {
+  .hero {
+    min-height: calc(var(--h) - var(--header-height));
+    padding-top: max(42px, calc(100px - var(--shift)));
+    padding-bottom: calc(489 * var(--v));
+  }
+
+  .hero .scene {
+    height: calc(489 * var(--v));
+  }
+
+  .download-end {
+    padding-top: 72px;
+  }
+}

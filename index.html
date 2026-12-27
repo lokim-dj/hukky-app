@@ -12,20 +12,42 @@
   <link rel="preload" href="assets/Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/Medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="interim.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <header>
-    <p class="brand">
-      <svg viewBox="172 -5 494 529" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M174 319 C139 240 129 114 195 101 Q241 93 311 135 Q350 111 405 107 C445 16 499 -26 554 59 Q587 108 602 170 C674 241 698 348 641 419 C581 497 441 528 344 523 C227 520 161 441 174 319Z M193 256 Q158 94 257 172 Q218 209 193 256Z M472 100 Q504 -4 565 140 Q522 110 472 100Z M248 386 C252 267 346 217 430 308 Q460 341 464 303 C470 187 570 178 623 268 C641 299 653 341 628 386 C578 471 392 508 310 483 C253 466 215 418 248 386Z M348 383 A29 30 0 1 0 406 383 A29 30 0 1 0 348 383Z M523 326 A29 30 0 1 0 581 326 A29 30 0 1 0 523 326Z M450 374 C431 352 487 333 496 351 Q502 365 485 384 Q473 395 450 374Z"/></svg>
-      Hukky
-    </p>
-    <button class="motion" type="button" aria-label="허키 움직임 멈추기" hidden>
-      <svg viewBox="0 0 16 16" aria-hidden="true">
-        <path class="pause" d="M2.5 .5h0a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-3 0v-12a1.5 1.5 0 0 1 1.5-1.5zM10.5 .5h0a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-3 0v-12a1.5 1.5 0 0 1 1.5-1.5z"/>
-        <path class="resume" d="M2.75 1.5v13l12-6.5z"/>
-      </svg>
-    </button>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="주 메뉴">
+      <a class="site-logo" href="./" aria-current="page">
+        Hukky
+      </a>
+
+      <div class="nav-actions">
+        <a class="nav-download" href="download.html">
+          <span>다운로드</span>
+        </a>
+
+        <button class="motion"
+                type="button"
+                aria-label="허키 움직임 멈추기"
+                hidden>
+          <svg viewBox="0 0 16 16"
+               aria-hidden="true"
+               focusable="false">
+            <path class="pause"
+                  d="M4 1a1.4 1.4 0 0 1 1.4 1.4v11.2
+                     a1.4 1.4 0 0 1-2.8 0V2.4A1.4 1.4 0 0 1 4 1Z
+                     M12 1a1.4 1.4 0 0 1 1.4 1.4v11.2
+                     a1.4 1.4 0 0 1-2.8 0V2.4A1.4 1.4 0 0 1 12 1Z"/>
+            <path class="resume"
+                  d="M3.3 1.6Q3.3 .7 4.2 1.2
+                     L13.8 7.1Q15.2 8 13.8 8.9
+                     L4.2 14.8Q3.3 15.3 3.3 14.4Z"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
   </header>
 
   <main>
@@ -42,104 +64,13 @@
       </div>
 
       <h1 id="headline">둘이서 도란도란</h1>
-
-      <div class="downloads" role="group" aria-label="허키 다운로드">
-        <div class="download-pair">
-          <a class="download"
-             href="https://github.com/lokim-dj/hukky-app/releases/download/pc-1.0.0/hukky-1.0.0-win-x64.exe"
-             aria-label="Windows용 허키 받기">
-            <svg class="windows" viewBox="0 0 24 24"
-                 aria-hidden="true" focusable="false">
-              <path d="M2 2h9.4v9.4H2z
-                       M12.6 2H22v9.4h-9.4z
-                       M2 12.6h9.4V22H2z
-                       M12.6 12.6H22V22h-9.4z"/>
-            </svg>
-          </a>
-
-          <div class="mac-download">
-            <a class="download"
-               href="https://github.com/lokim-dj/hukky-app/releases/download/pc-1.0.0/hukky-1.0.0-mac-arm64.dmg"
-               aria-label="Mac용 허키 받기, Apple 칩 M1부터 지원, 인텔 맥 미지원">
-              <svg class="apple" viewBox="-1.1 0 24 24"
-                   aria-hidden="true" focusable="false">
-                <path d="M17.05 12.54
-                  c.03 3.27 2.87 4.36 2.9 4.38
-                  -.03.08-.45 1.55-1.5 3.07
-                  -.91 1.31-1.85 2.62-3.34 2.65
-                  -1.46.03-1.93-.86-3.6-.86
-                  -1.66 0-2.18.83-3.56.89
-                  -1.44.05-2.54-1.42-3.45-2.73
-                  -1.87-2.68-3.3-7.58-1.38-10.89
-                  C4.07 7.4 5.77 6.35 7.62 6.32
-                  c1.41-.03 2.74.94 3.6.94
-                  .86 0 2.47-1.16 4.16-.99
-                  .71.03 2.7.29 3.98 2.15
-                  -.1.06-2.38 1.39-2.31 4.12z
-                  M14.31 4.5
-                  c.76-.92 1.27-2.2 1.13-3.48
-                  -1.1.04-2.43.73-3.22 1.65
-                  -.71.81-1.34 2.1-1.17 3.35
-                  1.22.1 2.47-.62 3.26-1.52z"/>
-              </svg>
-            </a>
-            <span aria-hidden="true">M1부터</span>
-          </div>
-        </div>
-
-        <div class="download-pair">
-          <div class="store" role="img"
-               aria-label="Google Play 준비 중">
-            <div class="store-mark" aria-hidden="true">
-              <svg class="google-play" viewBox="0 0 24 24"
-                   focusable="false">
-                <path d="M4 2.2
-                  Q3.7 2.6 3.7 3.3
-                  v17.4q0 .7.3 1.1l9.8-9.8z
-                  M4.8 1.6
-                  q.7-.2 1.5.25l11.1 6.5-2.9 2.95z
-                  M15.2 12
-                  l3.1-3.1 3.1 1.8
-                  q2 1.3 0 2.6l-3.1 1.8z
-                  M14.5 12.7
-                  l2.9 2.95-11.1 6.5
-                  q-.8.45-1.5.25z"/>
-              </svg>
-            </div>
-            <span aria-hidden="true">준비 중</span>
-          </div>
-
-          <div class="store" role="img"
-               aria-label="App Store 준비 중">
-            <div class="store-mark" aria-hidden="true">
-              <svg class="app-store" viewBox="0 0 24 24"
-                   focusable="false">
-                <path d="M8.4 4
-                  a1.3 1.3 0 0 1 2.25-1.3
-                  L12 5l1.35-2.3
-                  A1.3 1.3 0 0 1 15.6 4
-                  L9.24 15h4.4
-                  q1.7.75 1.32 2.6
-                  H2.5a1.3 1.3 0 0 1 0-2.6
-                  h3.74l4.26-7.4z
-                  M13.95 8.4
-                  l3.81 6.6h3.74
-                  a1.3 1.3 0 0 1 0 2.6
-                  h-2.24l1.35 2.34
-                  a1.3 1.3 0 0 1-2.25 1.3
-                  l-5-8.66
-                  q-1.15-2.01.59-4.18z
-                  M4.22 18.5
-                  q1.78-.48 2.62.68
-                  l-1.2 2.06
-                  a1.3 1.3 0 0 1-2.25-1.3z"/>
-              </svg>
-            </div>
-            <span aria-hidden="true">준비 중</span>
-          </div>
-        </div>
-      </div>
     </section>
+
+    <div class="download-end">
+      <a class="app-download" href="download.html">
+        앱 다운로드
+      </a>
+    </div>
   </main>
 </body>
 </html>
