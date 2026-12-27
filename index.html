@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>허키 Hukky — 둘이서 도란도란</title>
-  <meta name="description" content="초대한 사람과 1:1로 대화하는 메신저, 허키. 내가 고른 허키 색이 말풍선에도 담겨요.">
+  <meta name="description" content="초대한 사람과 1:1로 대화하는 메신저, 허키.">
   <link rel="icon" href="assets/icon.png">
   <link rel="preload" href="assets/Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/Medium.woff2" as="font" type="font/woff2" crossorigin>
@@ -23,13 +23,13 @@
     <button class="motion" type="button" aria-label="허키 움직임 멈추기" hidden>
       <svg viewBox="0 0 16 16" aria-hidden="true">
         <path class="pause" d="M2.5 .5h0a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-3 0v-12a1.5 1.5 0 0 1 1.5-1.5zM10.5 .5h0a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-3 0v-12a1.5 1.5 0 0 1 1.5-1.5z"/>
-        <path class="resume" d="M2 1.5v13l12-6.5z"/>
+        <path class="resume" d="M2.75 1.5v13l12-6.5z"/>
       </svg>
     </button>
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero" aria-labelledby="headline">
       <div class="scene" aria-hidden="true">
         <div class="husky lemon"><i></i></div>
         <div class="husky cream"><i></i></div>
@@ -41,211 +41,105 @@
         <div class="husky mint"><i></i></div>
       </div>
 
-      <h1>둘이서 도란도란</h1>
+      <h1 id="headline">둘이서 도란도란</h1>
 
-      <p class="lead">초대한 사람과 1:1로 대화하는 메신저, 허키</p>
+      <div class="downloads" role="group" aria-label="허키 다운로드">
+        <div class="download-pair">
+          <a class="download"
+             href="https://github.com/lokim-dj/hukky-app/releases/download/pc-1.0.0/hukky-1.0.0-win-x64.exe"
+             aria-label="Windows용 허키 받기">
+            <svg class="windows" viewBox="0 0 24 24"
+                 aria-hidden="true" focusable="false">
+              <path d="M2 2h9.4v9.4H2z
+                       M12.6 2H22v9.4h-9.4z
+                       M2 12.6h9.4V22H2z
+                       M12.6 12.6H22V22h-9.4z"/>
+            </svg>
+          </a>
 
-      <p class="pc-note">
-        PC는 폰 허키(1.0.3 이상)로 QR 코드를 <span>찍어야 쓸 수 있어요.</span>
-      </p>
-      <div class="get">
-        <div class="play">
-          <a class="button">Google Play에서 받기</a>
-          <p class="soon">
-            <strong>Google Play</strong>
-            공개 준비 중
-          </p>
-        </div>
-
-        <div class="pc">
-          <p class="soon">
-            <strong>PC (Windows · Mac)</strong>
-            설치 파일 준비 중
-          </p>
-
-          <details class="files">
-            <summary>
-              PC 설치 파일 보기
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M3 6l5 5 5-5"/>
+          <div class="mac-download">
+            <a class="download"
+               href="https://github.com/lokim-dj/hukky-app/releases/download/pc-1.0.0/hukky-1.0.0-mac-arm64.dmg"
+               aria-label="Mac용 허키 받기, Apple 칩 M1부터 지원, 인텔 맥 미지원">
+              <svg class="apple" viewBox="-1.1 0 24 24"
+                   aria-hidden="true" focusable="false">
+                <path d="M17.05 12.54
+                  c.03 3.27 2.87 4.36 2.9 4.38
+                  -.03.08-.45 1.55-1.5 3.07
+                  -.91 1.31-1.85 2.62-3.34 2.65
+                  -1.46.03-1.93-.86-3.6-.86
+                  -1.66 0-2.18.83-3.56.89
+                  -1.44.05-2.54-1.42-3.45-2.73
+                  -1.87-2.68-3.3-7.58-1.38-10.89
+                  C4.07 7.4 5.77 6.35 7.62 6.32
+                  c1.41-.03 2.74.94 3.6.94
+                  .86 0 2.47-1.16 4.16-.99
+                  .71.03 2.7.29 3.98 2.15
+                  -.1.06-2.38 1.39-2.31 4.12z
+                  M14.31 4.5
+                  c.76-.92 1.27-2.2 1.13-3.48
+                  -1.1.04-2.43.73-3.22 1.65
+                  -.71.81-1.34 2.1-1.17 3.35
+                  1.22.1 2.47-.62 3.26-1.52z"/>
               </svg>
-            </summary>
-
-            <p class="pick">PC에서 설치할 운영체제를 골라 주세요.</p>
-
-            <div class="os" data-os="windows">
-              <a class="os-action"
-                 href="https://github.com/lokim-dj/hukky-app/releases/download/pc-1.0.0/hukky-1.0.0-win-x64.exe">Windows용 받기</a>
-
-              <p class="soon">Windows용은 준비 중이에요.</p>
-
-              <p class="unsigned">
-                개발자 서명이 없는 Windows 시험판이에요.
-              </p>
-
-              <details class="guide" name="guide">
-                <summary aria-label="Windows 설치와 여는 방법">
-                  설치와 여는 방법
-                  <svg viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M3 6l5 5 5-5"/>
-                  </svg>
-                </summary>
-
-                <div class="instructions">
-                  <h2>Windows에 허키 설치하기</h2>
-                  <ol>
-                    <li>내려받은 설치 파일을 열어요.</li>
-                    <li>설치 창의 안내에 따라 설치해요.</li>
-                  </ol>
-
-                  <h2>‘Windows의 PC 보호’가 나타났나요?</h2>
-
-                  <p>
-                    이 페이지에서 직접 받은 파일이 맞을 때만 계속해 주세요.
-                    파일이 손상됐거나 악성 프로그램이라는 경고가 나오면
-                    <strong>설치를 중단해 주세요.</strong>
-                  </p>
-
-                  <ol>
-                    <li>‘<strong>추가 정보</strong>’를 눌러요.</li>
-                    <li>‘<strong>실행</strong>’을 눌러요.</li>
-                  </ol>
-
-                  <h2>폰과 연결하기</h2>
-                  <ol>
-                    <li>폰 허키에서 ‘<strong>설정</strong>’을 열어요.</li>
-                    <li>‘<strong>연결된 기기</strong>’를 눌러요.</li>
-                    <li>‘<strong>PC 연결</strong>’을 눌러요.</li>
-                    <li>PC 화면의 QR 코드를 찍어요.</li>
-                  </ol>
-                </div>
-              </details>
-            </div>
-
-            <div class="os" data-os="mac">
-              <details class="mac-files">
-                <summary class="os-action">
-                  Mac용 받기
-                  <svg viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M3 6l5 5 5-5"/>
-                  </svg>
-                </summary>
-
-                <div class="mac-choice">
-                  <h2>내 Mac에 맞는 파일을 골라 주세요</h2>
-
-                  <ol>
-                    <li>화면 왼쪽 위 Apple 메뉴를 눌러요.</li>
-                    <li>‘<strong>이 Mac에 관하여</strong>’를 눌러요.</li>
-                  </ol>
-
-                  <div class="mac-file">
-                    <p>‘<strong>칩</strong>’이라고 나오면</p>
-                    <a href="https://github.com/lokim-dj/hukky-app/releases/download/pc-1.0.0/hukky-1.0.0-mac-arm64.dmg" data-chip="arm64">
-                      <span>Apple 칩용 받기</span>
-                      <span class="size">144MB</span>
-                    </a>
-                    <p class="soon">Apple 칩용은 준비 중이에요.</p>
-                  </div>
-
-                  <div class="mac-file">
-                    <p>‘<strong>프로세서</strong>’라고 나오면</p>
-                    <a href="https://github.com/lokim-dj/hukky-app/releases/download/pc-1.0.0/hukky-1.0.0-mac-x64.dmg" data-chip="x64">
-                      <span>인텔용 받기</span>
-                      <span class="size">151MB</span>
-                    </a>
-                    <p class="soon">인텔용은 준비 중이에요.</p>
-                  </div>
-                </div>
-              </details>
-
-              <p class="soon">Mac용은 준비 중이에요.</p>
-
-              <p class="unsigned">
-                개발자 서명이 없는 Mac 시험판이에요.
-              </p>
-
-              <details class="guide" name="guide">
-                <summary aria-label="Mac 설치와 여는 방법">
-                  설치와 여는 방법
-                  <svg viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M3 6l5 5 5-5"/>
-                  </svg>
-                </summary>
-
-                <div class="instructions">
-                  <h2>Mac에 허키 설치하기</h2>
-                  <ol>
-                    <li>내려받은 설치 파일을 열어요.</li>
-                    <li>
-                      허키를 ‘<strong>응용 프로그램</strong>’ 폴더로
-                      끌어다 놓아요.
-                    </li>
-                    <li>‘응용 프로그램’에서 허키를 열어요.</li>
-                  </ol>
-
-                  <h2>개발자를 확인할 수 없다고 나오나요?</h2>
-
-                  <p>
-                    이 페이지에서 직접 받은 파일이 맞을 때만 계속해 주세요.
-                    파일이 손상됐거나 악성 프로그램이라는 경고가 나오면
-                    <strong>설치를 중단해 주세요.</strong>
-                  </p>
-
-                  <h3>macOS 15 이상</h3>
-                  <ol>
-                    <li>허키를 열 때 나온 경고창을 닫아요.</li>
-                    <li>
-                      Apple 메뉴에서 ‘<strong>시스템 설정</strong>’을 열어요.
-                    </li>
-                    <li>‘<strong>개인정보 보호 및 보안</strong>’을 눌러요.</li>
-                    <li>아래로 내려 ‘<strong>보안</strong>’을 찾아요.</li>
-                    <li>허키 옆의 ‘<strong>그래도 열기</strong>’를 눌러요.</li>
-                    <li>다시 나온 창에서 ‘<strong>열기</strong>’를 눌러요.</li>
-                  </ol>
-
-                  <p>Mac 암호나 Touch ID를 물을 수 있어요.</p>
-
-                  <h2>폰과 연결하기</h2>
-                  <ol>
-                    <li>폰 허키에서 ‘<strong>설정</strong>’을 열어요.</li>
-                    <li>‘<strong>연결된 기기</strong>’를 눌러요.</li>
-                    <li>‘<strong>PC 연결</strong>’을 눌러요.</li>
-                    <li>PC 화면의 QR 코드를 찍어요.</li>
-                  </ol>
-                </div>
-              </details>
-            </div>
-          </details>
+            </a>
+            <span aria-hidden="true">M1부터</span>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <section class="talk">
-      <div class="intro">
-        <h2>네 말은 라일락,<br>내 말은 복숭아.</h2>
-        <p>여덟 가지 허키 중에서 색을 고르면<br>말풍선도 같은 색이 돼요.</p>
-      </div>
-      <div class="chat" role="group" aria-label="허키에서 보라와 나누는 대화 예시">
-        <p class="name"><img src="assets/face-lilac.webp" alt="" width="34" height="34">보라</p>
-        <p class="day">오늘</p>
-        <ol>
-          <li><p><span class="who">보라: </span>빵집 앞이야. 뭐 사 갈까?</p><time>오후 4:12</time></li>
-          <li class="mine"><p><span class="who">나: </span>소금빵 하나만!</p><time>오후 4:13</time></li>
-          <li><p><span class="who">보라: </span>갓 나온 건 두 개 어때?</p><time>오후 4:14</time></li>
-          <li class="mine"><p><span class="who">나: </span>그럼 하나는 걸으면서 먹자.</p><time>오후 4:15</time></li>
-        </ol>
-      </div>
-      <div class="private">
-        <img src="assets/face-lilac.webp" alt="" width="36" height="36"><img src="assets/face-peach.webp" alt="" width="36" height="36">
-        <p>글·사진·파일은 내 기기에서 암호화해요.<br>상대 기기에서 암호를 풀어요.</p>
+        <div class="download-pair">
+          <div class="store" role="img"
+               aria-label="Google Play 준비 중">
+            <div class="store-mark" aria-hidden="true">
+              <svg class="google-play" viewBox="0 0 24 24"
+                   focusable="false">
+                <path d="M4 2.2
+                  Q3.7 2.6 3.7 3.3
+                  v17.4q0 .7.3 1.1l9.8-9.8z
+                  M4.8 1.6
+                  q.7-.2 1.5.25l11.1 6.5-2.9 2.95z
+                  M15.2 12
+                  l3.1-3.1 3.1 1.8
+                  q2 1.3 0 2.6l-3.1 1.8z
+                  M14.5 12.7
+                  l2.9 2.95-11.1 6.5
+                  q-.8.45-1.5.25z"/>
+              </svg>
+            </div>
+            <span aria-hidden="true">준비 중</span>
+          </div>
+
+          <div class="store" role="img"
+               aria-label="App Store 준비 중">
+            <div class="store-mark" aria-hidden="true">
+              <svg class="app-store" viewBox="0 0 24 24"
+                   focusable="false">
+                <path d="M8.4 4
+                  a1.3 1.3 0 0 1 2.25-1.3
+                  L12 5l1.35-2.3
+                  A1.3 1.3 0 0 1 15.6 4
+                  L9.24 15h4.4
+                  q1.7.75 1.32 2.6
+                  H2.5a1.3 1.3 0 0 1 0-2.6
+                  h3.74l4.26-7.4z
+                  M13.95 8.4
+                  l3.81 6.6h3.74
+                  a1.3 1.3 0 0 1 0 2.6
+                  h-2.24l1.35 2.34
+                  a1.3 1.3 0 0 1-2.25 1.3
+                  l-5-8.66
+                  q-1.15-2.01.59-4.18z
+                  M4.22 18.5
+                  q1.78-.48 2.62.68
+                  l-1.2 2.06
+                  a1.3 1.3 0 0 1-2.25-1.3z"/>
+              </svg>
+            </div>
+            <span aria-hidden="true">준비 중</span>
+          </div>
+        </div>
       </div>
     </section>
   </main>
-
-  <footer>
-    <p class="brand">Hukky</p>
-    <p>1:1 메신저 허키</p>
-  </footer>
 </body>
 </html>
