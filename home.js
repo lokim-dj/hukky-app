@@ -17,7 +17,11 @@
     let name = film.dataset.film;
 
     if (name === 'play') {
-      name = wide.matches ? 'play-wide' : 'play-mobile';
+      // 실제로 그려지는 화소 수로 고른다. 영상은 비율(1440:544)을 지키며 칸 안에 들어간다.
+      const { width, height } = film.getBoundingClientRect();
+      const shown = Math.min(width, height * 1440 / 544) * devicePixelRatio;
+
+      name = !wide.matches ? 'play-mobile' : shown > 2560 ? 'play-wide4k' : 'play-wide';
     }
 
     const theme = dark.matches ? 'dark' : 'light';
